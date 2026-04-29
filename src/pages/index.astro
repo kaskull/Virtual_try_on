@@ -31,18 +31,18 @@
 					<div class="uploads-row">
 						<div class="upload-col">
 							<label for="person">Foto de la persona</label>
-							<input id="person" name="person" type="file" accept="image/png,image/jpeg,image/webp" required />
 							<div class="preview-box" id="preview-person">
 								<img id="preview-person-img" class="preview-img hidden" alt="Vista previa persona" />
+								<input id="person" name="person" type="file" accept="image/png,image/jpeg,image/webp" required class="preview-input" />
 								<span class="preview-placeholder" id="preview-person-ph">Vista previa</span>
 							</div>
 						</div>
 
 						<div class="upload-col">
 							<label for="garment">Foto de la prenda</label>
-							<input id="garment" name="garment" type="file" accept="image/png,image/jpeg,image/webp" required />
 							<div class="preview-box" id="preview-garment">
 								<img id="preview-garment-img" class="preview-img hidden" alt="Vista previa prenda" />
+								<input id="garment" name="garment" type="file" accept="image/png,image/jpeg,image/webp" required class="preview-input" />
 								<span class="preview-placeholder" id="preview-garment-ph">Vista previa</span>
 							</div>
 						</div>
@@ -305,6 +305,7 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
+		position: relative;
 	}
 
 	.preview-img {
@@ -317,6 +318,25 @@
 	.preview-placeholder {
 		color: #8a9490;
 		font-size: 0.8rem;
+		pointer-events: none;
+	}
+
+	.preview-input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+		padding: 0;
+		border: none;
+		background: transparent;
+	}
+
+	.preview-input:hover {
+		background: rgba(14, 27, 27, 0.05);
+	}
+
+	.preview-box:has(> .preview-img:not(.hidden)) .preview-input {
+		display: none;
 	}
 
 	/* Mode selector */
