@@ -1,0 +1,87 @@
+openapi: 3.1.0
+info:
+  title: Virtual Try-On Mock API
+  version: 0.1.0
+  description: Deterministic mock API for virtual try-on generation.
+servers:
+  - url: http://127.0.0.1:5050
+paths:
+  /health:
+    get:
+      summary: Health probe
+      responses:
+        '200':
+          description: Service status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  service:
+                    type: string
+  /tryon:
+    post:
+      summary: Generate deterministic try-on image
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TryOnRequest'
+      responses:
+        '200':
+          description: Successful generation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TryOnResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+components:
+  schemas:
+    TryOnRequest:
+      type: object
+      required:
+        - requestId
+        - personImageBase64
+        - garmentImageBase64
+      properties:
+        requestId:
+          type: string
+        personImageBase64:
+          type: string
+        garmentImageBase64:
+          type: string
+        personMimeType:
+          type: string
+          enum: [image/png, image/jpeg, image/webp]
+        garmentMimeType:
+          type: string
+          enum: [image/png, image/jpeg, image/webp]
+    TryOnResponse:
+      type: object
+      required:
+        - provider
+        - mode
+        - mimeType
+        - imageBase64
+      properties:
+        provider:
+          type: string
+        mode:
+          type: string
+          enum: [mock-api]
+        mimeType:
+          type: string
+          enum: [image/png, image/jpeg, image/webp]
+        imageBase64:
+          type: string
