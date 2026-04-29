@@ -26,7 +26,7 @@ test("user can upload images without errors", async ({ page }) => {
   const garmentPath = await createTempPng("garment-e2e.png", "#1f5f7f");
 
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Sube dos fotos");
+  await expect(page.locator(".hero h1")).toContainText("Sube dos fotos");
 
   await page.setInputFiles("#person", personPath);
   await page.setInputFiles("#garment", garmentPath);
